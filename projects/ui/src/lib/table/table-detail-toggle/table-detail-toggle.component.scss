@@ -1,0 +1,40 @@
+:host {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-inline-size: 100%;
+  min-block-size: 24px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: var(--font-weight-semibold, 600);
+  text-align: start;
+  cursor: pointer;
+}
+
+:host::before {
+  content: '';
+  flex: 0 0 6px;
+  block-size: 6px;
+  box-sizing: border-box;
+  border: solid var(--color-primary, #285fb8);
+  border-width: 0 2px 2px 0;
+  transform: rotate(-45deg);
+}
+
+:host([aria-expanded='true'])::before {
+  transform: translateY(-1px) rotate(45deg);
+}
+
+span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+:host(:focus-visible) {
+  outline: 2px solid var(--color-primary, #285fb8);
+  outline-offset: 3px;
+}

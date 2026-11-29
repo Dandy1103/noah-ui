@@ -1,0 +1,24 @@
+noah-dialog.noah-attachment-preview-dialog .noah-dialog__body {
+  padding: 0;
+}
+
+noah-dialog.noah-attachment-preview-dialog .noah-dialog__header {
+  padding: 8px 16px;
+}
+
+noah-dialog.noah-attachment-preview-dialog .noah-dialog__title {
+  font-size: 16px;
+}
+
+.noah-attachment-preview-viewport {
+  --noah-attachment-preview-height: min(62dvh, max(64px, calc(100dvh - 180px)));
+  container-type: inline-size;
+  max-block-size: var(--noah-attachment-preview-height);
+  overflow: auto;
+}
+
+.noah-attachment-preview-page {
+  inline-size: 100cqw;
+  margin-inline: auto;
+  zoom: var(--noah-attachment-preview-scale, 1);
+}

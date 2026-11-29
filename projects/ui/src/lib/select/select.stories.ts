@@ -1,9 +1,24 @@
+import { Component, Input } from '@angular/core';
 import type { Meta, StoryObj } from '@storybook/angular';
 import { NoahSelectComponent } from './select.component';
 
-const meta: Meta<NoahSelectComponent> = {
+@Component({
+  selector: 'storybook-select-example',
+  standalone: true,
+  imports: [NoahSelectComponent],
+  templateUrl: './select.stories.html',
+})
+class SelectExample {
+  @Input() label = '';
+  @Input() errorMessage = '';
+  @Input() placeholder = '';
+  @Input() value = '';
+  @Input() options: NoahSelectComponent['options'] = [];
+}
+
+const meta: Meta<SelectExample> = {
   title: 'Select',
-  component: NoahSelectComponent,
+  component: SelectExample,
   args: {
     label: '對象',
     errorMessage: '',
@@ -15,24 +30,10 @@ const meta: Meta<NoahSelectComponent> = {
       { value: 'unit', label: '部門' },
     ],
   },
-  render: (args) => ({
-    props: args,
-    template: `
-      <div style="width: 300px">
-        <noah-select
-          [label]="label"
-          [errorMessage]="errorMessage"
-          [placeholder]="placeholder"
-          [value]="value"
-          [options]="options"
-          (valueChange)="value = $event" />
-      </div>
-    `,
-  }),
 };
 
 export default meta;
-type Story = StoryObj<NoahSelectComponent>;
+type Story = StoryObj<SelectExample>;
 
 export const Default: Story = {};
 

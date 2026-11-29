@@ -1,0 +1,27 @@
+@switch (frame.state()) {
+  @case ('loading') {
+    @if (frame.loadingMessage) {
+      <p role="status">{{ frame.loadingMessage }}</p>
+    }
+  }
+  @case ('ready') {
+    <router-outlet />
+  }
+  @case ('login') {
+    <noah-dialog
+      [open]="true"
+      mode="alert"
+      title="登入逾時請重新登入"
+      confirmLabel="重新登入"
+      [showClose]="false"
+      [closeOnBackdrop]="false"
+      (confirmed)="frame.signIn()" />
+  }
+  @case ('forbidden') {
+    <p role="alert">{{ frame.forbiddenMessage ?? '你沒有權限查看此頁面。' }}</p>
+  }
+  @case ('error') {
+    <p class="remote-frame-error" role="alert">{{ frame.errorMessage ?? '頁面載入失敗。' }}</p>
+    <noah-button type="button" size="small" message="重新載入" (click)="frame.retry()" />
+  }
+}

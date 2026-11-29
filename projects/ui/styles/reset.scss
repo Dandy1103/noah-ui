@@ -1,8 +1,4 @@
-:root {
-  --font-family-base: Inter, "Noto Sans TC", "Microsoft JhengHei", sans-serif;
-  --color-background: #f8fafc;
-  --color-text-primary: #0f172a;
-}
+@use './theme';
 
 *,
 *::before,
@@ -17,9 +13,10 @@ body {
 }
 
 body {
+  min-height: 100dvh;
   font-family: var(--font-family-base);
-  font-size: 16px;
-  background: var(--color-background);
+  font-size: var(--font-size-md);
+  background: var(--color-surface);
   color: var(--color-text-primary);
   -webkit-font-smoothing: antialiased;
 }

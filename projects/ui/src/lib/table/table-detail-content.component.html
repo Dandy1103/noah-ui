@@ -1,0 +1,12 @@
+@if (heading !== undefined) {
+  <h3 class="detail-heading">{{ heading }}</h3>
+}
+@if (description) {
+  <p class="detail-description">{{ description }}</p>
+}
+<h3>{{ bodyLabel }}</h3>
+<p class="noah-table-detail__body">{{ body }}</p>
+@if (attachments?.length) {
+  <noah-attachment-list [attachments]="attachments" [heading]="attachmentsLabel" />
+}
+<ng-content />

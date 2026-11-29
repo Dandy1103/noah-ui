@@ -1,0 +1,19 @@
+@if (failed()) {
+  <p role="alert">無法預覽這份 PDF，請下載原檔查看。</p>
+} @else if (loading()) {
+  <p role="status">正在載入 PDF 預覽…</p>
+}
+<div class="noah-attachment-preview-viewport pdf-viewport" [hidden]="loading() || failed()" tabindex="0" role="region" aria-label="PDF 內容">
+  <div class="noah-attachment-preview-page">
+    <canvas #pageCanvas [attr.aria-label]="'PDF 第 ' + pageNumber() + ' 頁'"></canvas>
+  </div>
+</div>
+@if (pageCount() > 1 && !failed()) {
+  <nav aria-label="PDF 換頁">
+    <noah-button type="button" size="small" variant="secondary" message="上一頁"
+      [disabled]="loading() || pageNumber() === 1" (click)="showPage(pageNumber() - 1)" />
+    <span aria-live="polite">{{ pageNumber() }} / {{ pageCount() }}</span>
+    <noah-button type="button" size="small" variant="secondary" message="下一頁"
+      [disabled]="loading() || pageNumber() === pageCount()" (click)="showPage(pageNumber() + 1)" />
+  </nav>
+}

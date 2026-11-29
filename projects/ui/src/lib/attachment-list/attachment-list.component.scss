@@ -1,0 +1,60 @@
+.document-link {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-link, #0369a1);
+  font: inherit;
+  text-align: start;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.document-link:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.thumbnail {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  inline-size: min(100%, 280px);
+  aspect-ratio: 280 / 180;
+  margin-block: 8px 12px;
+  padding: 0;
+  background: var(--color-surface-muted, #e8eef4);
+  border: 1px solid var(--color-border-strong, #cbd5e1);
+  border-radius: var(--radius-sm, 4px);
+  overflow: hidden;
+  cursor: zoom-in;
+}
+
+.thumbnail:disabled {
+  cursor: default;
+}
+
+.thumbnail:focus-visible {
+  outline: 2px solid var(--color-primary, #285fb8);
+  outline-offset: 2px;
+}
+
+.thumbnail img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  min-inline-size: 0;
+  min-block-size: 0;
+  object-fit: scale-down;
+}
+
+.thumbnail:disabled img,
+.thumbnail-error {
+  display: none;
+}
+
+.thumbnail:disabled .thumbnail-error {
+  display: block;
+  color: var(--color-text-secondary, #64748b);
+}

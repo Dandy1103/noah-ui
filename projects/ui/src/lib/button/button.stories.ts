@@ -18,10 +18,6 @@ const meta: Meta<NoahButtonComponent> = {
       description: '主要按鈕用於搜尋、提交、確認。次要按鈕用於取消、返回、清除。',
     },
   },
-  render: (args) => ({
-    props: args,
-    template: `<noah-button [message]="message" [variant]="variant" [size]="size" [type]="type" [disabled]="disabled" />`,
-  }),
 };
 
 export default meta;

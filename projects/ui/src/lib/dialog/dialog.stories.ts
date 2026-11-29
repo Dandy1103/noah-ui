@@ -1,13 +1,30 @@
+import { Component, Input } from '@angular/core';
 import type { Meta, StoryObj } from '@storybook/angular';
-import { moduleMetadata } from '@storybook/angular';
 import { NoahButtonComponent } from '../button/button.component';
 import { NoahCheckboxComponent } from '../checkbox/checkbox.component';
 import { NoahDialogComponent } from './dialog.component';
 
-const meta: Meta<NoahDialogComponent> = {
+@Component({
+  selector: 'storybook-dialog-example',
+  standalone: true,
+  imports: [NoahDialogComponent, NoahButtonComponent, NoahCheckboxComponent],
+  templateUrl: './dialog.stories.html',
+})
+class DialogExample {
+  @Input() open = false;
+  @Input() mode: NoahDialogComponent['mode'] = 'content';
+  @Input() eyebrow = '';
+  @Input() title = '';
+  @Input() message = '';
+  @Input() size: NoahDialogComponent['size'] = 'medium';
+  @Input() closeOnBackdrop = true;
+  @Input() showClose = true;
+  @Input() confirmVariant: NoahDialogComponent['confirmVariant'] = 'primary';
+}
+
+const meta: Meta<DialogExample> = {
   title: 'Dialog',
-  component: NoahDialogComponent,
-  decorators: [moduleMetadata({ imports: [NoahButtonComponent, NoahCheckboxComponent] })],
+  component: DialogExample,
   args: {
     open: true,
     mode: 'content',
@@ -18,20 +35,14 @@ const meta: Meta<NoahDialogComponent> = {
     closeOnBackdrop: true,
     showClose: true,
   },
-  render: (args) => ({
-    props: { ...args, closeDialog: () => undefined },
-    template: `<noah-dialog [open]="open" [mode]="mode" [eyebrow]="eyebrow" [title]="title" [message]="message" [size]="size" [closeOnBackdrop]="closeOnBackdrop" [showClose]="showClose" (closed)="closeDialog()">
-      <div style="display:grid;gap:8px"><noah-checkbox label="公告管理" /><noah-checkbox label="公告審核" /></div>
-      <noah-button noahDialogActions message="儲存" (click)="closeDialog()" /><noah-button noahDialogActions variant="secondary" message="取消" (click)="closeDialog()" />
-    </noah-dialog>`,
-  }),
 };
 
 export default meta;
-type Story = StoryObj<NoahDialogComponent>;
+type Story = StoryObj<DialogExample>;
 
 export const Default: Story = {};
 export const Small: Story = { args: { size: 'small', title: '確認操作' } };
+export const Large: Story = { args: { size: 'large', title: '編輯權限' } };
 export const Alert: Story = {
   args: { mode: 'alert', eyebrow: '', title: '已儲存', message: '員工資料已成功更新。', showClose: false },
 };

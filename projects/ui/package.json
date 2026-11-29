@@ -1,6 +1,6 @@
 {
   "name": "@dandy1103/ui",
-  "version": "0.1.22",
+  "version": "0.1.55",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Dandy1103/noah-ui.git"
@@ -12,15 +12,44 @@
     "@angular/common": "^17.3.0",
     "@angular/core": "^17.3.0",
     "@angular/forms": "^17.3.0",
-    "@angular/router": "^17.3.0"
+    "@angular/router": "^17.3.0",
+    "@file-viewer/core": "3.3.7",
+    "@file-viewer/doc": "3.3.7",
+    "@file-viewer/renderer-presentation": "3.3.7",
+    "@file-viewer/renderer-spreadsheet": "3.3.7",
+    "mammoth": "1.13.0",
+    "pdfjs-dist": "5.6.205"
   },
   "dependencies": {
     "tslib": "^2.3.0"
   },
   "exports": {
     "./styles/reset": "./styles/reset.scss",
+    "./styles/theme": "./styles/theme.scss",
     "./styles/utilities": "./styles/utilities.scss",
-    "./styles/controls": "./styles/controls.scss"
+    "./styles/type": "./styles/type.scss",
+    "./styles/controls": "./styles/controls.scss",
+    "./styles/button": "./styles/button.scss"
   },
-  "sideEffects": false
+  "sideEffects": false,
+  "peerDependenciesMeta": {
+    "@file-viewer/core": {
+      "optional": true
+    },
+    "@file-viewer/doc": {
+      "optional": true
+    },
+    "@file-viewer/renderer-presentation": {
+      "optional": true
+    },
+    "@file-viewer/renderer-spreadsheet": {
+      "optional": true
+    },
+    "mammoth": {
+      "optional": true
+    },
+    "pdfjs-dist": {
+      "optional": true
+    }
+  }
 }

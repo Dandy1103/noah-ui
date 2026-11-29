@@ -1,0 +1,7 @@
+@if (failed()) {
+  <p role="alert">無法預覽這份 Word 文件，請下載原檔查看。</p>
+} @else if (html()) {
+  <article class="noah-word-preview noah-prose" [innerHTML]="html()"></article>
+} @else {
+  <p role="status">正在載入 Word 預覽…</p>
+}

@@ -1,0 +1,29 @@
+@if (attachments?.length) {
+  <section class="noah-prose">
+    <h3>{{ heading }}</h3>
+    <ul>
+      @for (attachment of attachments; track attachment) {
+        <li>
+          @switch (previewMode(attachment)) {
+            @case ('document') {
+              <button #documentButton class="document-link" type="button" aria-haspopup="dialog"
+                (click)="previewRequested.emit({ attachment, trigger: documentButton })">{{ label(attachment) }}</button>
+            }
+            @case ('image') {
+              <a [href]="attachment.url" [attr.download]="attachment.name">{{ label(attachment) }}</a>
+              <button #thumbnail class="thumbnail" type="button" aria-haspopup="dialog"
+                [attr.aria-label]="(thumbnail.disabled ? '無法載入圖片預覽：' : '預覽圖片：') + label(attachment)"
+                (click)="previewRequested.emit({ attachment, trigger: thumbnail })">
+                <img [src]="attachment.url" alt="" loading="lazy" (load)="thumbnail.disabled = false" (error)="thumbnail.disabled = true" />
+                <span class="thumbnail-error" aria-hidden="true">無法載入圖片預覽</span>
+              </button>
+            }
+            @default {
+              <a [href]="attachment.url" [attr.download]="attachment.name">{{ label(attachment) }}</a>
+            }
+          }
+        </li>
+      }
+    </ul>
+  </section>
+}

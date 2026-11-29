@@ -1,14 +1,24 @@
+import { Component, Input } from '@angular/core';
 import type { Meta, StoryObj } from '@storybook/angular';
 import { NoahDatePickerComponent } from './date-picker.component';
 
-const meta: Meta<NoahDatePickerComponent> = {
+@Component({
+  selector: 'storybook-date-picker-example',
+  standalone: true,
+  imports: [NoahDatePickerComponent],
+  templateUrl: './date-picker.stories.html',
+})
+class DatePickerExample {
+  @Input() label = '';
+}
+
+const meta: Meta<DatePickerExample> = {
   title: 'Date Picker',
-  component: NoahDatePickerComponent,
+  component: DatePickerExample,
   args: { label: '日期' },
-  render: (args) => ({ props: args, template: '<div style="width: 300px"><noah-date-picker [label]="label" /></div>' }),
 };
 
 export default meta;
-type Story = StoryObj<NoahDatePickerComponent>;
+type Story = StoryObj<DatePickerExample>;
 
 export const Default: Story = {};
