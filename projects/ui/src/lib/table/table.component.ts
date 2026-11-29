@@ -1,4 +1,4 @@
-import { booleanAttribute, Component, EventEmitter, Input, Output, ViewEncapsulation } from '@angular/core';
+import { booleanAttribute, Component, EventEmitter, Input, numberAttribute, Output, ViewEncapsulation } from '@angular/core';
 import { NoahPagerComponent } from '../pager/pager.component';
 
 @Component({
@@ -12,6 +12,8 @@ import { NoahPagerComponent } from '../pager/pager.component';
 })
 export class NoahTableComponent {
   @Input() variant: 'default' | 'list' = 'default';
+  @Input() density: 'compact' | 'comfortable' | null = null;
+  @Input({ transform: numberAttribute }) rowsPerPage: number | null = null;
   @Input({ transform: booleanAttribute }) pager = false;
   @Input() page = 1;
   @Input() pageCount = 1;

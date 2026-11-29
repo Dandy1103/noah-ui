@@ -25,3 +25,8 @@ $spacing-steps: (
 
 .u-ml-auto { margin-left: auto; }
 .u-ms-auto { margin-inline-start: auto; }
+
+@each $step, $size in $spacing-steps {
+  .u-px-#{$step} { padding-inline: $size; }
+  .u-py-#{$step} { padding-block: $size; }
+}

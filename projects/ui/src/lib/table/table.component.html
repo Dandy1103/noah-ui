@@ -1,4 +1,7 @@
-<div class="noah-table" [attr.data-noah-table-variant]="variant">
+<div class="noah-table"
+  [attr.data-noah-table-variant]="variant"
+  [attr.data-noah-table-density]="density"
+  [style.--noah-table-page-size]="rowsPerPage">
   <ng-content />
 </div>
 @if (pager) {

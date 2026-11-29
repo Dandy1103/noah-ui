@@ -39,6 +39,14 @@ noah-table {
   background: var(--color-surface-raised, #fff);
 }
 
+.noah-table[data-noah-table-density='compact'] {
+  --noah-table-row-height: 44px;
+}
+
+.noah-table[data-noah-table-density='comfortable'] {
+  --noah-table-row-height: 64px;
+}
+
 .noah-table[data-noah-table-variant='list'] table {
   table-layout: fixed;
 }
@@ -51,6 +59,11 @@ noah-table {
   text-align: left;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.noah-table[data-noah-table-variant='list'] td.noah-table-cell-wrap {
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 .noah-table[data-noah-table-variant='list'] th {
