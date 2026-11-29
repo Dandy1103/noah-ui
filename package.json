@@ -4,7 +4,7 @@
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
-    "build": "ng build ui",
+    "build": "ng build ui && node scripts/copy-document-preview-assets.mjs",
     "watch": "ng build ui --watch --configuration development",
     "test": "ng test",
     "storybook": "ng run ui:storybook",
@@ -27,9 +27,16 @@
   },
   "devDependencies": {
     "@angular-devkit/build-angular": "^17.3.17",
+    "@angular/animations": "17.3.12",
     "@angular/cli": "^17.3.17",
     "@angular/compiler-cli": "^17.3.0",
     "@compodoc/compodoc": "^2.0.0",
+    "@file-viewer/core": "3.3.7",
+    "@file-viewer/doc": "3.3.7",
+    "@file-viewer/ppt": "1.0.2",
+    "@file-viewer/pptx": "3.3.7",
+    "@file-viewer/renderer-presentation": "3.3.7",
+    "@file-viewer/renderer-spreadsheet": "3.3.7",
     "@storybook/addon-docs": "^8.6.14",
     "@storybook/addon-essentials": "^8.6.14",
     "@storybook/addon-interactions": "^8.6.14",
@@ -44,7 +51,9 @@
     "karma-coverage": "~2.2.0",
     "karma-jasmine": "~5.1.0",
     "karma-jasmine-html-reporter": "~2.1.0",
+    "mammoth": "1.13.0",
     "ng-packagr": "^17.3.0",
+    "pdfjs-dist": "5.6.205",
     "storybook": "^8.6.14",
     "typescript": "~5.4.2"
   }

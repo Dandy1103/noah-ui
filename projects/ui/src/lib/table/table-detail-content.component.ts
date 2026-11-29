@@ -1,32 +1,21 @@
 import { Component, Input } from '@angular/core';
+import { NoahAttachmentListComponent, type NoahAttachmentListItem } from '../attachment-list/attachment-list.component';
 
-export interface NoahTableDetailAttachment {
-  name: string;
-  url: string;
-}
+export type NoahTableDetailAttachment = NoahAttachmentListItem;
 
 @Component({
   selector: 'noah-table-detail-content',
   standalone: true,
-  template: `
-    <h3>{{ bodyLabel }}</h3>
-    <p class="noah-table-detail__body">{{ body }}</p>
-    @if (attachments?.length) {
-      <section class="noah-prose">
-        <h3>{{ attachmentsLabel }}</h3>
-        <ul>
-          @for (attachment of attachments; track attachment.url) {
-            <li><a [href]="attachment.url" [attr.download]="attachment.name">{{ attachment.name }}</a></li>
-          }
-        </ul>
-      </section>
-    }
-    <ng-content />
-  `,
+  imports: [NoahAttachmentListComponent],
+  host: { '[class.with-heading]': 'heading !== undefined' },
+  templateUrl: './table-detail-content.component.html',
+  styleUrl: './table-detail-content.component.scss',
 })
 export class NoahTableDetailContentComponent {
   @Input({ required: true }) body!: string;
+  @Input() heading?: string;
+  @Input() description?: string;
   @Input() bodyLabel = '內文';
-  @Input() attachments: NoahTableDetailAttachment[] | null | undefined;
+  @Input() attachments: readonly NoahTableDetailAttachment[] | null | undefined;
   @Input() attachmentsLabel = '附件';
 }

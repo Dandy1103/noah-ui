@@ -5,6 +5,7 @@ export { NoahIconButtonComponent } from './lib/icon-button/icon-button.component
 export type { NoahIconButtonIcon, NoahIconButtonVariant } from './lib/icon-button/icon-button.component';
 export { NoahTableComponent } from './lib/table/table.component';
 export { NoahTableDetailComponent } from './lib/table/table-detail.component';
+export { NoahTableDetailToggleComponent } from './lib/table/table-detail-toggle/table-detail-toggle.component';
 export { NoahTableDetailContentComponent } from './lib/table/table-detail-content.component';
 export type { NoahTableDetailAttachment } from './lib/table/table-detail-content.component';
 
@@ -19,6 +20,11 @@ export { NoahDatePickerComponent } from './lib/date-picker/date-picker.component
 export { NoahCheckboxComponent } from './lib/checkbox/checkbox.component';
 export { NoahRadioGroupComponent } from './lib/radio-group/radio-group.component';
 export { NoahDialogComponent } from './lib/dialog/dialog.component';
+export { createNoahRemoteRoutes, NoahRemoteFrameComponent } from './lib/remote-frame/remote-frame.component';
+export type { NoahRemoteFrameContext, NoahRemoteState } from './lib/remote-frame/remote-frame.component';
+export { NoahAttachmentPreviewComponent } from './lib/attachment-preview/attachment-preview.component';
+export { NoahAttachmentListComponent } from './lib/attachment-list/attachment-list.component';
+export type { NoahAttachmentListItem, NoahAttachmentPreviewMode, NoahAttachmentPreviewRequest } from './lib/attachment-list/attachment-list.component';
 export { NoahPagerComponent } from './lib/pager/pager.component';
 export { NoahFileUploadComponent } from './lib/file-upload/file-upload.component';
 export type { NoahFileUploadItem } from './lib/file-upload/file-upload.component';

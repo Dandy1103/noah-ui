@@ -1,0 +1,16 @@
+:host(.with-heading) {
+  display: block;
+  max-inline-size: 72ch;
+  overflow-wrap: anywhere;
+}
+
+.detail-heading {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.45;
+}
+
+.detail-description {
+  margin: 4px 0 20px;
+  color: var(--color-text-secondary, #64748b);
+}

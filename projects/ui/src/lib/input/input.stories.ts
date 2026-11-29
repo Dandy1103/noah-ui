@@ -1,9 +1,26 @@
+import { Component, Input } from '@angular/core';
 import type { Meta, StoryObj } from '@storybook/angular';
 import { NoahInputComponent } from './input.component';
 
-const meta: Meta<NoahInputComponent> = {
+@Component({
+  selector: 'storybook-input-example',
+  standalone: true,
+  imports: [NoahInputComponent],
+  templateUrl: './input.stories.html',
+})
+class InputExample {
+  @Input() label = '';
+  @Input() errorMessage = '';
+  @Input() type: NoahInputComponent['type'] = 'text';
+  @Input() placeholder = '';
+  @Input() value = '';
+  @Input() disabled = false;
+  @Input() invalid = false;
+}
+
+const meta: Meta<InputExample> = {
   title: 'Input',
-  component: NoahInputComponent,
+  component: InputExample,
   args: {
     label: '帳號',
     errorMessage: '',
@@ -13,26 +30,10 @@ const meta: Meta<NoahInputComponent> = {
     disabled: false,
     invalid: false,
   },
-  render: (args) => ({
-    props: args,
-    template: `
-      <div style="width: 300px">
-        <noah-input
-          [label]="label"
-          [errorMessage]="errorMessage"
-          [type]="type"
-          [placeholder]="placeholder"
-          [value]="value"
-          [disabled]="disabled"
-          [invalid]="invalid">
-        </noah-input>
-      </div>
-    `,
-  }),
 };
 
 export default meta;
-type Story = StoryObj<NoahInputComponent>;
+type Story = StoryObj<InputExample>;
 
 export const Text: Story = {};
 

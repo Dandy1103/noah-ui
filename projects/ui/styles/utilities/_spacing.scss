@@ -1,11 +1,3 @@
-:root {
-  --spacing-xs: 4px;
-  --spacing-sm: 8px;
-  --spacing-md: 16px;
-  --spacing-lg: 24px;
-  --spacing-xl: 32px;
-}
-
 $spacing-steps: (
   0: 0,
   xs: var(--spacing-xs),
@@ -32,3 +24,4 @@ $spacing-steps: (
 }
 
 .u-ml-auto { margin-left: auto; }
+.u-ms-auto { margin-inline-start: auto; }

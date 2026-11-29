@@ -1,0 +1,22 @@
+.pdf-viewport {
+  --noah-attachment-preview-height: min(55dvh, max(64px, calc(100dvh - 230px)));
+}
+
+canvas {
+  display: block;
+  max-inline-size: 100%;
+  max-block-size: var(--noah-attachment-preview-height);
+  inline-size: auto;
+  block-size: auto;
+  margin-inline: auto;
+  object-fit: contain;
+  background: #fff;
+}
+
+nav {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin-block-start: 12px;
+}

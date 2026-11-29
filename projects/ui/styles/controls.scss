@@ -1,1 +1,7 @@
+@use './theme';
+@forward './attachment-preview';
 @forward './description-list';
+
+.noah-table[data-noah-table-variant='list'] tbody tr.noah-table-detail.noah-table-detail--spacious > td {
+  padding: 20px 24px;
+}

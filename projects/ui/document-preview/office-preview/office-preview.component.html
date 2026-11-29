@@ -1,0 +1,8 @@
+@if (status() === 'loading') {
+  <p role="status">正在載入 {{ officeName }} 預覽…</p>
+} @else if (status() === 'failed') {
+  <p role="alert">無法預覽這份 {{ officeName }} 檔案，請下載原檔查看。</p>
+}
+<div #surface class="office-preview" [class.loading]="status() === 'loading'" [hidden]="status() === 'failed'"
+  [class.is-presentation]="!isSpreadsheet" [attr.tabindex]="isSpreadsheet ? null : 0"
+  [attr.aria-hidden]="status() === 'loading' ? 'true' : null" role="region" [attr.aria-label]="officeName + ' 內容'"></div>

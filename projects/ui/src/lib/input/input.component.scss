@@ -5,6 +5,10 @@
 .noah-input {
   display: grid;
   gap: 6px;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
 }
 
 .noah-input__label {

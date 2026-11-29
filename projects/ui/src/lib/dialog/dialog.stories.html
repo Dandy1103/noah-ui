@@ -1,0 +1,17 @@
+<noah-dialog
+  [open]="open"
+  [mode]="mode"
+  [eyebrow]="eyebrow"
+  [title]="title"
+  [message]="message"
+  [size]="size"
+  [closeOnBackdrop]="closeOnBackdrop"
+  [showClose]="showClose"
+  [confirmVariant]="confirmVariant">
+  <div class="u-grid u-gap-sm">
+    <noah-checkbox label="公告管理" />
+    <noah-checkbox label="公告審核" />
+  </div>
+  <noah-button noahDialogActions message="儲存" />
+  <noah-button noahDialogActions variant="secondary" message="取消" />
+</noah-dialog>

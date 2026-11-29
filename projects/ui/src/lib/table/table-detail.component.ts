@@ -5,7 +5,7 @@ import { Component, Input, numberAttribute, ViewEncapsulation } from '@angular/c
   standalone: true,
   encapsulation: ViewEncapsulation.None,
   host: { class: 'noah-table-detail' },
-  template: `<td [attr.colspan]="colspan"><ng-content /></td>`,
+  templateUrl: './table-detail.component.html',
   styleUrl: './table-detail.component.scss',
 })
 export class NoahTableDetailComponent {

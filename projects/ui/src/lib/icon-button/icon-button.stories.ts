@@ -21,10 +21,6 @@ const meta: Meta<NoahIconButtonComponent> = {
       options: ['edit', 'delete', 'withdraw', 'send', 'recall', 'view'],
     },
   },
-  render: (args) => ({
-    props: args,
-    template: `<noah-icon-button [label]="label" [icon]="icon" [variant]="variant" [type]="type" [disabled]="disabled" />`,
-  }),
 };
 
 export default meta;

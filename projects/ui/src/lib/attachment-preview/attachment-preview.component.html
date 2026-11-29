@@ -1,0 +1,30 @@
+<noah-dialog class="noah-attachment-preview-dialog" [open]="true" mode="content" size="large" [title]="title" (closed)="closePreview()">
+  <div class="preview-toolbar" role="group" aria-label="附件預覽工具">
+    <div class="preview-zoom" role="group" aria-label="縮放">
+      <button class="preview-tool" type="button" aria-label="縮小" title="縮小"
+        [disabled]="zoom() === minZoom" (click)="changeZoom(-25)">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14" /></svg>
+      </button>
+      <span class="zoom-level" aria-live="polite">{{ zoom() }}%</span>
+      <button class="preview-tool" type="button" aria-label="放大" title="放大"
+        [disabled]="zoom() === maxZoom" (click)="changeZoom(25)">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14" /></svg>
+      </button>
+    </div>
+    <a #previewDownload class="preview-tool preview-download" aria-label="下載原檔" title="下載原檔"
+      [href]="url" [attr.download]="fileName">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M5 16v4h14v-4" /></svg>
+    </a>
+  </div>
+  <div class="preview-content" [style.--noah-attachment-preview-scale]="zoom() / 100">
+    @if (previewContent; as content) {
+      <ng-container *ngTemplateOutlet="content; context: { $implicit: zoom() }" />
+    } @else {
+      <div class="noah-attachment-preview-viewport" tabindex="0" role="region" aria-label="附件內容">
+        <div class="noah-attachment-preview-page">
+          <img class="preview-image" [src]="url" [alt]="title" />
+        </div>
+      </div>
+    }
+  </div>
+</noah-dialog>

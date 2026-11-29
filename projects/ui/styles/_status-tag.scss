@@ -10,6 +10,12 @@
   line-height: 1;
 }
 
+.status-tag[data-tone='info'] {
+  border-color: color-mix(in srgb, var(--color-info, #2563eb) 32%, white);
+  background: var(--color-info-soft, #eff6ff);
+  color: var(--color-info, #2563eb);
+}
+
 .status-tag[data-tone='warning'] {
   border-color: var(--color-warning);
   background: var(--color-warning-soft);
