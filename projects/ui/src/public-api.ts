@@ -4,6 +4,7 @@ export { NoahSegmentedControlComponent } from './lib/segmented-control/segmented
 export { NoahIconButtonComponent } from './lib/icon-button/icon-button.component';
 export type { NoahIconButtonIcon, NoahIconButtonVariant } from './lib/icon-button/icon-button.component';
 export { NoahTableComponent } from './lib/table/table.component';
+export { NoahTreeIndentDirective } from './lib/tree-indent/tree-indent.directive';
 export { NoahTableDetailComponent } from './lib/table/table-detail.component';
 export { NoahTableDetailToggleComponent } from './lib/table/table-detail-toggle/table-detail-toggle.component';
 export { NoahTableDetailContentComponent } from './lib/table/table-detail-content.component';
