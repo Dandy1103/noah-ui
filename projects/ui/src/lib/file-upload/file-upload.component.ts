@@ -1,5 +1,5 @@
 import { NgTemplateOutlet } from '@angular/common';
-import { booleanAttribute, Component, EventEmitter, Input, Output, TemplateRef } from '@angular/core';
+import { booleanAttribute, Component, EventEmitter, HostListener, Input, Output, TemplateRef } from '@angular/core';
 
 export interface NoahFileUploadItem {
   name: string;
@@ -34,7 +34,57 @@ export class NoahFileUploadComponent<T extends NoahFileUploadItem = NoahFileUplo
     const input = event.target as HTMLInputElement;
     const files = input.files ? Array.from(input.files) : [];
     input.value = '';
+    this.emitAcceptedFiles(files);
+  }
+
+  onPaste(event: ClipboardEvent): void {
+    if (this.disabled) return;
+    const files = this.filesFromClipboard(event);
     if (!files.length) return;
-    this.filesSelected.emit(files);
+    event.preventDefault();
+    event.stopPropagation();
+    this.emitAcceptedFiles(files);
+  }
+
+  @HostListener('paste', ['$event'])
+  onHostPaste(event: ClipboardEvent): void {
+    this.onPaste(event);
+  }
+
+  private emitAcceptedFiles(files: readonly File[]): void {
+    const accepted = files.filter((file) => this.acceptsFile(file));
+    if (!accepted.length) return;
+    this.filesSelected.emit(this.multiple ? [...accepted] : [accepted[0]]);
+  }
+
+  private filesFromClipboard(event: ClipboardEvent): File[] {
+    const data = event.clipboardData;
+    if (!data) return [];
+    const fromFiles = Array.from(data.files ?? []);
+    if (fromFiles.length) return fromFiles;
+    const fromItems: File[] = [];
+    for (const item of Array.from(data.items ?? [])) {
+      if (item.kind !== 'file') continue;
+      const file = item.getAsFile();
+      if (file) fromItems.push(file);
+    }
+    return fromItems;
+  }
+
+  private acceptsFile(file: File): boolean {
+    const accept = this.accept.trim();
+    if (!accept) return true;
+    return accept.split(',').some((token) => {
+      const rule = token.trim().toLocaleLowerCase('en-US');
+      if (!rule) return false;
+      if (rule.endsWith('/*')) {
+        const prefix = rule.slice(0, -1);
+        return file.type.toLocaleLowerCase('en-US').startsWith(prefix);
+      }
+      if (rule.startsWith('.')) {
+        return file.name.toLocaleLowerCase('en-US').endsWith(rule);
+      }
+      return file.type.toLocaleLowerCase('en-US') === rule;
+    });
   }
 }

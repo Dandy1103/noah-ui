@@ -1,0 +1,20 @@
+@if (hasColumnSpans) {
+  <colgroup>
+    @for (item of items; track $index) {
+      <col [attr.class]="item.span ? 'u-table-span-' + item.span : null">
+    }
+  </colgroup>
+}
+<thead>
+  <tr>
+    @for (item of items; track $index) {
+      <th scope="col">
+        @if (item.srOnly) {
+          <span class="u-sr-only">{{ item.label }}</span>
+        } @else {
+          {{ item.label }}
+        }
+      </th>
+    }
+  </tr>
+</thead>

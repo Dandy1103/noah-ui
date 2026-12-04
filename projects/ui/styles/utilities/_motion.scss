@@ -1,0 +1,27 @@
+@keyframes u-complete-settle {
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  55% {
+    opacity: 0.72;
+    transform: translateY(6px) scale(0.985);
+  }
+
+  100% {
+    opacity: 0.6;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.u-complete-settle {
+  animation: u-complete-settle 480ms ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .u-complete-settle {
+    animation: none;
+    opacity: 0.6;
+  }
+}

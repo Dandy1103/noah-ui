@@ -1,3 +1,10 @@
+:host {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  vertical-align: middle;
+}
+
 .noah-icon-button {
   display: inline-flex;
   align-items: center;
@@ -16,12 +23,48 @@
   appearance: none;
 }
 
+.noah-icon-button--compact {
+  width: 28px;
+  min-width: 28px;
+  height: 28px;
+  min-height: 28px;
+}
+
+.noah-icon-button--compact .noah-icon-button__glyph {
+  width: 16px;
+  height: 16px;
+}
+
 .noah-icon-button--secondary {
   color: var(--color-text-secondary, #64748b);
 }
 
+.noah-icon-button--inherit {
+  color: inherit;
+}
+
 .noah-icon-button--danger {
   color: var(--color-danger, #dc2626);
+}
+
+.noah-icon-button--outline {
+  width: 48px;
+  min-width: 48px;
+  height: 32px;
+  min-height: 32px;
+  border: 1px solid var(--color-primary, #285fb8);
+  background: var(--color-surface, #ffffff);
+  color: var(--color-primary, #285fb8);
+}
+
+.noah-icon-button--drag {
+  color: var(--color-text-secondary, #64748b);
+  cursor: grab;
+  touch-action: none;
+}
+
+.noah-icon-button--drag:active {
+  cursor: grabbing;
 }
 
 .noah-icon-button:disabled {

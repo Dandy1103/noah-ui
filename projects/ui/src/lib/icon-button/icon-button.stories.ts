@@ -14,11 +14,11 @@ const meta: Meta<NoahIconButtonComponent> = {
   argTypes: {
     variant: {
       control: 'radio',
-      options: ['primary', 'secondary', 'danger'],
+      options: ['primary', 'secondary', 'danger', 'outline'],
     },
     icon: {
       control: 'radio',
-      options: ['edit', 'delete', 'withdraw', 'send', 'recall', 'view'],
+      options: ['edit', 'delete', 'withdraw', 'send', 'recall', 'view', 'drag', 'add', 'more'],
     },
   },
 };
@@ -46,6 +46,18 @@ export const Recall: Story = {
 
 export const View: Story = {
   args: { icon: 'view', label: '查看', variant: 'primary' },
+};
+
+export const Drag: Story = {
+  args: { icon: 'drag', label: '拖曳排序', variant: 'secondary' },
+};
+
+export const Add: Story = {
+  args: { icon: 'add', label: '新增', variant: 'outline' },
+};
+
+export const More: Story = {
+  args: { icon: 'more', label: '更多操作', variant: 'primary' },
 };
 
 export const Primary: Story = {

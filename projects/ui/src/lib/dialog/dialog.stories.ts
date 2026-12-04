@@ -15,6 +15,7 @@ class DialogExample {
   @Input() mode: NoahDialogComponent['mode'] = 'content';
   @Input() eyebrow = '';
   @Input() title = '';
+  @Input() subtitle = '';
   @Input() message = '';
   @Input() size: NoahDialogComponent['size'] = 'medium';
   @Input() closeOnBackdrop = true;
@@ -30,6 +31,7 @@ const meta: Meta<DialogExample> = {
     mode: 'content',
     eyebrow: '權限管理',
     title: '編輯權限',
+    subtitle: '王小明 · ming@example.com',
     message: '',
     size: 'medium',
     closeOnBackdrop: true,

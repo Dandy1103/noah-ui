@@ -2,6 +2,7 @@
 .u-font-bold { font-weight: var(--font-weight-bold); }
 .u-text-center { text-align: center; }
 .u-nowrap { white-space: nowrap; }
+.u-leading-none { line-height: 1; }
 .u-truncate {
   overflow: hidden;
   text-overflow: ellipsis;

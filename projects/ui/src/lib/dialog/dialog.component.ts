@@ -1,7 +1,18 @@
-import { booleanAttribute, Component, EventEmitter, HostListener, Input, Output } from '@angular/core';
+import {
+  booleanAttribute,
+  Component,
+  EventEmitter,
+  HostListener,
+  Input,
+  OnChanges,
+  OnDestroy,
+  Output,
+  SimpleChanges,
+} from '@angular/core';
 import { NoahButtonComponent, type NoahButtonVariant } from '../button/button.component';
 
 let nextId = 0;
+const openDialogStack: NoahDialogComponent[] = [];
 
 @Component({
   selector: 'noah-dialog',
@@ -10,13 +21,15 @@ let nextId = 0;
   templateUrl: './dialog.component.html',
   styleUrl: './dialog.component.scss',
 })
-export class NoahDialogComponent {
+export class NoahDialogComponent implements OnChanges, OnDestroy {
   @Input({ transform: booleanAttribute }) open = false;
   @Input() mode: 'alert' | 'confirm' | 'content' = 'content';
   @Input() title = '';
+  @Input() subtitle = '';
   @Input() message = '';
   @Input() eyebrow = '';
   @Input() size: 'small' | 'medium' | 'large' = 'medium';
+  @Input() layout: 'center' | 'panel' = 'center';
   @Input({ transform: booleanAttribute }) closeOnBackdrop = true;
   @Input({ transform: booleanAttribute }) showClose = true;
   @Input() closeLabel = '關閉';
@@ -29,6 +42,16 @@ export class NoahDialogComponent {
 
   readonly titleId = `noah-dialog-title-${nextId++}`;
   readonly messageId = `noah-dialog-message-${nextId++}`;
+  private stackIndex = -1;
+
+  ngOnChanges(changes: SimpleChanges): void {
+    if (!changes['open']) return;
+    this.syncOpenStack(this.open);
+  }
+
+  ngOnDestroy(): void {
+    this.syncOpenStack(false);
+  }
 
   close(): void {
     if (!this.open) return;
@@ -48,11 +71,44 @@ export class NoahDialogComponent {
   }
 
   onBackdropClick(): void {
+    if (!this.isTopmostOpen()) return;
     if (this.closeOnBackdrop) this.close();
   }
 
   @HostListener('document:keydown.escape')
   onEscape(): void {
+    if (!this.isTopmostOpen()) return;
     this.close();
+  }
+
+  scrimZIndex(): number | null {
+    if (!this.open || this.stackIndex < 0) return null;
+    return 300 + this.stackIndex * 10;
+  }
+
+  private syncOpenStack(isOpen: boolean): void {
+    const index = openDialogStack.indexOf(this);
+    if (isOpen) {
+      if (index >= 0) {
+        this.stackIndex = index;
+        return;
+      }
+      openDialogStack.push(this);
+      this.stackIndex = openDialogStack.length - 1;
+      return;
+    }
+    if (index < 0) {
+      this.stackIndex = -1;
+      return;
+    }
+    openDialogStack.splice(index, 1);
+    this.stackIndex = -1;
+    openDialogStack.forEach((dialog, nextIndex) => {
+      dialog.stackIndex = nextIndex;
+    });
+  }
+
+  private isTopmostOpen(): boolean {
+    return this.open && openDialogStack.at(-1) === this;
   }
 }

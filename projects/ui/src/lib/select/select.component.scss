@@ -94,30 +94,22 @@
 }
 
 .noah-select__menu {
-  position: absolute;
-  z-index: 50;
-  top: 100%;
-  left: 0;
-  display: flex;
+  position: fixed;
+  z-index: 400;
+  display: none;
   flex-direction: column;
-  width: 100%;
-  max-height: 240px;
   margin: 0;
   padding: 0;
   overflow: auto;
   list-style: none;
   border: 1px solid var(--color-border, #e2e8f0);
-  border-top: 0;
-  border-radius: 0;
+  border-radius: var(--radius-sm, 4px);
   background: var(--color-surface-raised, #fff);
   box-shadow: 0 8px 24px var(--color-shadow-soft, rgb(15 23 42 / 8%));
 }
 
-.noah-select__menu--up {
-  top: auto;
-  bottom: 100%;
-  border-top: 1px solid var(--color-border, #e2e8f0);
-  border-bottom: 0;
+.noah-select__menu--open {
+  display: flex;
 }
 
 .noah-select__menu li {

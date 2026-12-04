@@ -1,0 +1,8 @@
+<div class="noah-readonly-field">
+  <span>{{ label }}</span>
+  <span
+    class="noah-readonly-field__value"
+    [class.noah-readonly-field__value--brand]="valueTone === 'brand'"
+    [class.noah-readonly-field__value--secondary]="valueTone === 'secondary'"
+    [attr.title]="title || null">{{ value }}</span>
+</div>

@@ -1,8 +1,7 @@
-/* To learn more about this file see: https://angular.io/config/tsconfig. */
 {
   "compileOnSave": false,
   "compilerOptions": {
-    "rootDir": "./projects/ui/src",
+    "rootDir": "./projects/ui",
     "outDir": "./dist/out-tsc",
     "strict": true,
     "noImplicitOverride": true,
@@ -19,16 +18,13 @@
     "target": "ES2022",
     "module": "ES2022",
     "useDefineForClassFields": false,
+    "lib": ["ES2022", "dom"],
     "paths": {
-      "ui": [
-        "./dist/ui"
-      ]
-    },
-    "lib": [
-      "ES2022",
-      "dom"
-    ]
+      "@dandy1103/ui": ["./projects/ui/src/public-api.ts"]
+    }
   },
+  "include": ["projects/ui/src/**/*", "projects/ui/document-preview/**/*"],
+  "exclude": ["node_modules", "dist", "projects/ui/**/*.spec.ts"],
   "angularCompilerOptions": {
     "enableI18nLegacyMessageIdFormat": false,
     "strictInjectionParameters": true,

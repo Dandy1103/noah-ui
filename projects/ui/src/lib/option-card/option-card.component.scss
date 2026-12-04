@@ -1,0 +1,52 @@
+:host {
+  display: block;
+}
+
+:host(.u-contents) {
+  display: contents;
+}
+
+.noah-option-card {
+  display: grid;
+  min-height: 44px;
+  grid-template-columns: 18px 1fr;
+  align-items: center;
+  gap: var(--spacing-xs, 8px) 10px;
+  padding: var(--spacing-sm, 12px) 10px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.noah-option-card:hover {
+  background: var(--color-surface-selected, #edf2f8);
+}
+
+.noah-option-card input {
+  grid-row: span 2;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--color-primary, #285fb8);
+}
+
+.noah-option-card small {
+  color: var(--color-text-secondary, #64748b);
+  font-size: var(--font-size-xs, 12px);
+  line-height: 1.35;
+}
+
+.noah-option-card--framed {
+  margin: var(--spacing-sm, 12px) var(--spacing-md, 16px) 0;
+  padding: 10px;
+  border: 1px solid var(--color-border, #e2e8f0);
+  border-radius: 6px;
+}
+
+.noah-option-card--disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.noah-option-card--disabled input {
+  cursor: default;
+}

@@ -8,6 +8,7 @@
 }
 <div class="noah-select">
   <button
+    #trigger
     type="button"
     class="noah-select__control"
     [id]="controlId"
@@ -23,18 +24,25 @@
       <path d="M4 6l4 4 4-4" />
     </svg>
   </button>
-  @if (open()) {
-    <ul class="noah-select__menu" [class.noah-select__menu--up]="openUp()" role="listbox">
-      @for (option of choices; track option.value) {
-        <li>
-          <button type="button" role="option" [attr.aria-selected]="option.value === value" (click)="choose(option.value)">
-            {{ option.label }}
-          </button>
-        </li>
-      }
-    </ul>
-  }
 </div>
+<ul
+  #panel
+  class="noah-select__menu"
+  [class.noah-select__menu--open]="open()"
+  [attr.aria-hidden]="open() ? null : 'true'"
+  role="listbox"
+  [style.top]="panelTop"
+  [style.left]="panelLeft"
+  [style.width]="panelWidth"
+  [style.maxHeight]="panelMaxHeight">
+  @for (option of choices; track option.value) {
+    <li>
+      <button type="button" role="option" [attr.aria-selected]="option.value === value" (click)="choose(option.value)">
+        {{ option.label }}
+      </button>
+    </li>
+  }
+</ul>
 @if (hint) {
   <span class="noah-select__hint">{{ hint }}</span>
 }

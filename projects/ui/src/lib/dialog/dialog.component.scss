@@ -10,6 +10,12 @@
   background: var(--color-overlay, rgb(15 23 42 / 45%));
 }
 
+.noah-dialog__scrim--panel {
+  place-items: stretch end;
+  padding: 0;
+  background: var(--color-overlay, rgb(15 23 42 / 28%));
+}
+
 .noah-dialog {
   display: flex;
   flex-direction: column;
@@ -27,6 +33,17 @@
 .noah-dialog--alert,
 .noah-dialog--confirm { width: min(440px, 100%); }
 
+.noah-dialog--panel {
+  width: min(100%, 720px);
+  max-height: 100dvh;
+  border-radius: 0;
+  box-shadow: -12px 0 32px var(--color-shadow-strong, rgb(15 23 42 / 18%));
+}
+
+.noah-dialog--panel.noah-dialog--large {
+  width: min(100%, 760px);
+}
+
 .noah-dialog__header {
   display: flex;
   flex: 0 0 auto;
@@ -38,11 +55,21 @@
   background: var(--color-surface-raised, #fff);
 }
 
+.noah-dialog__header--compact {
+  justify-content: flex-end;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--color-border, #e2e8f0);
+}
+
 .noah-dialog__heading { min-width: 0; }
 .noah-dialog__eyebrow { margin: 0 0 6px; color: var(--color-primary, #285fb8); font-size: 12px; font-weight: 700; letter-spacing: .08em; }
 .noah-dialog__title { margin: 0; font-size: 22px; line-height: 1.3; }
-.noah-dialog__subtitle:empty { display: none; }
-.noah-dialog__subtitle { margin-top: 6px; color: var(--color-text-secondary, #64748b); font-size: 14px; }
+.noah-dialog__subtitle {
+  margin: 6px 0 0;
+  color: var(--color-text-secondary, #64748b);
+  font-size: 14px;
+  line-height: 1.4;
+}
 
 .noah-dialog__close {
   display: inline-flex;
@@ -72,6 +99,14 @@
   overflow: visible;
 }
 
+.noah-dialog--panel .noah-dialog__body {
+  overflow: auto;
+}
+
+.noah-dialog--panel .noah-dialog__header--compact {
+  padding: 10px 16px;
+}
+
 .noah-dialog__message {
   margin: 0;
   color: var(--color-text-secondary, #64748b);
@@ -84,9 +119,18 @@
   z-index: 0;
   display: flex;
   flex: 0 0 auto;
+  flex-wrap: wrap;
   justify-content: center;
   gap: 8px;
   padding: 0 16px 20px;
+}
+
+.noah-dialog__actions > *:only-child {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  max-width: 100%;
 }
 
 .noah-dialog__actions:empty { display: none; }
@@ -104,16 +148,28 @@
   .noah-dialog--confirm {
     width: min(440px, 100%);
   }
+
+  .noah-dialog--panel,
+  .noah-dialog--panel.noah-dialog--large {
+    width: 100%;
+  }
 }
 
 @media (max-width: 640px) {
   .noah-dialog__scrim { padding: 16px; }
+  .noah-dialog__scrim--panel { padding: 0; }
   .noah-dialog { max-height: calc(100dvh - 32px); }
+  .noah-dialog--panel { max-height: 100dvh; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .noah-dialog__scrim { animation: noah-dialog-fade-in 150ms ease-out both; }
   .noah-dialog { animation: noah-dialog-rise-in 150ms ease-out both; }
+  .noah-dialog--panel { animation: noah-dialog-slide-in 180ms ease-out both; }
   @keyframes noah-dialog-fade-in { from { opacity: 0; } to { opacity: 1; } }
   @keyframes noah-dialog-rise-in { from { opacity: .8; } to { opacity: 1; } }
+  @keyframes noah-dialog-slide-in {
+    from { opacity: .9; transform: translateX(24px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
 }
