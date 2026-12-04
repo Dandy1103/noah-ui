@@ -6,79 +6,104 @@
     }
   </span>
 }
-<div class="noah-date-picker">
-  <input
-    type="text"
-    class="noah-date-picker__value"
-    [class.is-open]="isOpen"
-    [id]="controlId"
-    [value]="draft"
-    [disabled]="isDisabled"
-    [attr.aria-labelledby]="label ? labelId : null"
-    [attr.aria-expanded]="isOpen"
-    [attr.required]="required ? '' : null"
-    [attr.aria-required]="required ? 'true' : null"
-    aria-haspopup="dialog"
-    placeholder="YYYY/MM/DD"
-    autocomplete="off"
-    maxlength="10"
-    (input)="onInput($event)"
-    (focus)="openPanel()"
-    (blur)="commitInput()"
-    (keydown.enter)="onEnter($event)" />
-  @if (isOpen) {
-    <div class="noah-date-picker__panel" role="dialog" [attr.aria-label]="label ? label + '：選擇日期' : '選擇日期'" (mousedown)="$event.preventDefault()" (click)="$event.stopPropagation()">
-      <div class="noah-date-picker__bar">
-        @if (panelMode === 'days') {
-          <button type="button" class="noah-date-picker__heading" aria-label="選擇年份與月份" aria-haspopup="grid" (click)="showMonthPicker($event)">
-            <span aria-live="polite">{{ viewLabel }}</span>
-            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" /></svg>
-          </button>
-        } @else if (panelMode === 'months') {
-          <button type="button" class="noah-date-picker__heading" aria-label="選擇年份" aria-haspopup="grid" (click)="showYearPicker($event)">
-            <span>{{ view.getFullYear() }}年</span>
-            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" /></svg>
-          </button>
-        } @else {
-          <strong class="noah-date-picker__heading">{{ yearPageLabel }}</strong>
-        }
-        <div class="noah-date-picker__navigation">
-          <button type="button" [attr.aria-label]="panelMode === 'days' ? '上個月' : panelMode === 'months' ? '上一年' : '上一個年代'" (click)="shiftPeriod(-1, $event)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m10 3-5 5 5 5" /></svg></button>
-          <button type="button" [attr.aria-label]="panelMode === 'days' ? '下個月' : panelMode === 'months' ? '下一年' : '下一個年代'" (click)="shiftPeriod(1, $event)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" /></svg></button>
-        </div>
-      </div>
-      @if (panelMode === 'days') {
-        <div class="noah-date-picker__grid">
-          @for (name of weekdays; track name) {
-            <span class="noah-date-picker__weekday">{{ name }}</span>
-          }
-          @for (day of days; track day.key) {
-            <button
-              type="button"
-              class="noah-date-picker__day"
-              [class.is-picked]="day.iso === value"
-              [class.is-today]="day.iso === today"
-              [class.is-outside-month]="!day.inCurrentMonth"
-              [attr.aria-pressed]="day.iso === value"
-              [attr.aria-label]="day.iso"
-              (click)="pick(day.iso)">{{ day.date }}</button>
-          }
-        </div>
-      } @else if (panelMode === 'months') {
-        <div class="noah-date-picker__option-grid">
-          @for (month of months; track month) {
-            <button type="button" [class.is-current]="month === view.getMonth() + 1" (click)="chooseMonth(month)">{{ month }}月</button>
-          }
-        </div>
-      } @else {
-        <div class="noah-date-picker__option-grid">
-          @for (year of displayedYears; track year) {
-            <button type="button" [class.is-current]="year === view.getFullYear()" (click)="chooseYear(year)">{{ year }}</button>
-          }
-        </div>
-      }
-    </div>
+<div class="noah-date-picker" [attr.data-variant]="variant">
+  @if (variant === 'inline') {
+    <button
+      #trigger
+      type="button"
+      class="noah-date-picker__inline"
+      [disabled]="isDisabled"
+      [attr.aria-labelledby]="label ? labelId : null"
+      [attr.aria-expanded]="isOpen"
+      [attr.aria-label]="label || '選擇日期'"
+      aria-haspopup="dialog"
+      (click)="togglePanel($event)">
+      {{ inlineLabel }}
+    </button>
+  } @else {
+    <input
+      #trigger
+      type="text"
+      class="noah-date-picker__value"
+      [class.is-open]="isOpen"
+      [id]="controlId"
+      [value]="draft"
+      [disabled]="isDisabled"
+      [attr.aria-labelledby]="label ? labelId : null"
+      [attr.aria-expanded]="isOpen"
+      [attr.required]="required ? '' : null"
+      [attr.aria-required]="required ? 'true' : null"
+      aria-haspopup="dialog"
+      placeholder="YYYY/MM/DD"
+      autocomplete="off"
+      maxlength="10"
+      (input)="onInput($event)"
+      (focus)="openPanel()"
+      (blur)="commitInput()"
+      (keydown.enter)="onEnter($event)" />
   }
+
+  <div
+    #panel
+    class="noah-date-picker__panel"
+    role="dialog"
+    [class.noah-date-picker__panel--open]="isOpen"
+    [attr.aria-hidden]="isOpen ? null : 'true'"
+    [attr.aria-label]="label ? label + '：選擇日期' : '選擇日期'"
+    [style.top]="panelTop"
+    [style.left]="panelLeft"
+    (mousedown)="$event.preventDefault()"
+    (click)="$event.stopPropagation()">
+    <div class="noah-date-picker__bar">
+      @if (panelMode === 'days') {
+        <button type="button" class="noah-date-picker__heading" aria-label="選擇年份與月份" aria-haspopup="grid" (click)="showMonthPicker($event)">
+          <span aria-live="polite">{{ viewLabel }}</span>
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" /></svg>
+        </button>
+      } @else if (panelMode === 'months') {
+        <button type="button" class="noah-date-picker__heading" aria-label="選擇年份" aria-haspopup="grid" (click)="showYearPicker($event)">
+          <span>{{ view.getFullYear() }}年</span>
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" /></svg>
+        </button>
+      } @else {
+        <strong class="noah-date-picker__heading">{{ yearPageLabel }}</strong>
+      }
+      <div class="noah-date-picker__navigation">
+        <button type="button" [attr.aria-label]="panelMode === 'days' ? '上個月' : panelMode === 'months' ? '上一年' : '上一個年代'" (click)="shiftPeriod(-1, $event)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m10 3-5 5 5 5" /></svg></button>
+        <button type="button" [attr.aria-label]="panelMode === 'days' ? '下個月' : panelMode === 'months' ? '下一年' : '下一個年代'" (click)="shiftPeriod(1, $event)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" /></svg></button>
+      </div>
+    </div>
+    @if (panelMode === 'days') {
+      <div class="noah-date-picker__grid">
+        @for (name of weekdays; track name) {
+          <span class="noah-date-picker__weekday">{{ name }}</span>
+        }
+        @for (day of days; track day.key) {
+          <button
+            type="button"
+            class="noah-date-picker__day"
+            [class.is-picked]="day.iso === selectedValue"
+            [class.is-today]="day.iso === today"
+            [class.is-outside-month]="!day.inCurrentMonth"
+            [attr.aria-pressed]="day.iso === selectedValue"
+            [attr.aria-label]="day.iso"
+            (click)="pick(day.iso)">{{ day.date }}</button>
+        }
+      </div>
+    } @else if (panelMode === 'months') {
+      <div class="noah-date-picker__option-grid">
+        @for (month of months; track month) {
+          <button type="button" [class.is-current]="month === view.getMonth() + 1" (click)="chooseMonth(month)">{{ month }}月</button>
+        }
+      </div>
+    } @else {
+      <div class="noah-date-picker__option-grid">
+        @for (year of displayedYears; track year) {
+          <button type="button" [class.is-current]="year === view.getFullYear()" (click)="chooseYear(year)">{{ year }}</button>
+        }
+      </div>
+    }
+  </div>
 </div>
 @if (hint) {
   <span class="noah-date-picker__hint">{{ hint }}</span>

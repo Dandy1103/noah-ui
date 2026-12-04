@@ -42,16 +42,51 @@
   color: var(--color-white, #fff);
 }
 
+.noah-button--ghost {
+  width: auto;
+  min-width: 0;
+  max-width: 100%;
+  height: auto;
+  min-height: 44px;
+  padding: 8px 12px;
+  justify-content: flex-start;
+  background: transparent;
+  color: var(--color-text-primary, #0f172a);
+  border-color: transparent;
+  white-space: normal;
+  text-align: start;
+}
+
+.noah-button--ghost.noah-button--small {
+  width: auto;
+  min-height: 0;
+  padding: 0;
+  font-size: inherit;
+  line-height: inherit;
+  color: inherit;
+}
+
+.noah-button--ghost[aria-pressed='true'] {
+  background: var(--color-surface-selected, #edf2f8);
+  color: var(--color-primary, #285fb8);
+}
+
 .noah-button:disabled,
 .noah-button.is-disabled {
   opacity: 1;
   cursor: default;
 }
 
-.noah-button:not(.noah-button--secondary):not(.noah-button--danger):disabled,
-.noah-button:not(.noah-button--secondary):not(.noah-button--danger).is-disabled {
+.noah-button:not(.noah-button--secondary):not(.noah-button--danger):not(.noah-button--ghost):disabled,
+.noah-button:not(.noah-button--secondary):not(.noah-button--danger):not(.noah-button--ghost).is-disabled {
   background: color-mix(in srgb, var(--color-primary, #285fb8) 48%, white);
   color: white;
+}
+
+.noah-button--ghost:disabled,
+.noah-button--ghost.is-disabled {
+  background: transparent;
+  color: var(--color-text-muted, #94a3b8);
 }
 
 .noah-button--secondary:disabled,
@@ -72,11 +107,11 @@
 }
 
 @media (max-width: 440px) {
-  .noah-button:not(.noah-button--block) {
+  .noah-button:not(.noah-button--block):not(.noah-button--ghost) {
     width: 100px;
   }
 
-  .noah-button--small:not(.noah-button--block) {
+  .noah-button--small:not(.noah-button--block):not(.noah-button--ghost) {
     width: 80px;
   }
 }

@@ -1,5 +1,5 @@
 import { booleanAttribute, Component, Input } from '@angular/core';
-export type NoahButtonVariant = 'primary' | 'secondary' | 'danger';
+export type NoahButtonVariant = 'primary' | 'secondary' | 'danger' | 'ghost';
 export type NoahButtonSize = 'large' | 'small';
 
 @Component({

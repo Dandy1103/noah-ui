@@ -1,8 +1,16 @@
-<div class="noah-table"
+<div
+  class="noah-table"
   [attr.data-noah-table-variant]="variant"
   [attr.data-noah-table-density]="density"
   [style.--noah-table-page-size]="rowsPerPage">
-  <ng-content />
+  <table
+    [attr.aria-label]="ariaLabel || null"
+    [attr.aria-labelledby]="ariaLabelledby || null">
+    <ng-content select="noah-table-header" />
+    <ng-content select="noah-table-fields" />
+    <ng-content select="noah-table-rows" />
+    <ng-content />
+  </table>
 </div>
 @if (pager) {
   <noah-pager [page]="page" [pageCount]="pageCount" (pageChange)="pageChange.emit($event)" />

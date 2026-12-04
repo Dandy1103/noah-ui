@@ -1,0 +1,10 @@
+<tbody>
+  @for (row of fieldRows; track $index) {
+    <tr>
+      @for (field of row; track $index) {
+        <th scope="row">{{ field.label }}</th>
+        <td [attr.colspan]="field.colspan">{{ field.value }}</td>
+      }
+    </tr>
+  }
+</tbody>

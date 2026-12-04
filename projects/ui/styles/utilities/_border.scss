@@ -4,3 +4,29 @@
 .u-border-bottom { border-bottom: 1px solid var(--color-border); }
 .u-border-left { border-left: 1px solid var(--color-border); }
 .u-border-none { border: none; }
+.u-border-l-accent {
+  border-left-width: 4px;
+  border-left-style: solid;
+  border-left-color: var(--color-border-strong);
+}
+.u-border-l-brand { border-left-color: var(--color-primary); }
+.u-border-l-info { border-left-color: var(--color-info); }
+.u-border-l-success { border-left-color: var(--color-success); }
+.u-border-t-brand {
+  border-top: 3px solid var(--color-primary);
+}
+.u-border-t-info {
+  border-top: 3px solid var(--color-info);
+}
+.u-border-t-success {
+  border-top: 3px solid var(--color-success);
+}
+.u-border-t-warning {
+  border-top: 3px solid var(--color-warning);
+}
+.u-border-t-danger {
+  border-top: 3px solid var(--color-danger);
+}
+.u-border-t-muted {
+  border-top: 3px solid var(--color-border-strong);
+}

@@ -1,0 +1,17 @@
+:host {
+  display: contents;
+}
+
+.noah-floating-actions {
+  position: fixed;
+  z-index: 10;
+  inset-inline-start: 50%;
+  inset-block-end: calc(var(--spacing-lg, 24px) + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-sm, 12px);
+  width: max-content;
+  max-width: calc(100% - 2 * var(--spacing-md, 16px));
+  transform: translateX(-50%);
+}

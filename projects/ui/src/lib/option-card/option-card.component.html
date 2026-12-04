@@ -1,0 +1,17 @@
+<label
+  class="noah-option-card"
+  [class.noah-option-card--framed]="framed"
+  [class.noah-option-card--disabled]="disabled"
+  [for]="controlId">
+  <input
+    type="checkbox"
+    [id]="controlId"
+    [checked]="checked"
+    [disabled]="disabled"
+    [attr.aria-describedby]="description ? controlId + '-description' : null"
+    (change)="onChange($event)" />
+  <span>{{ label }}</span>
+  @if (description) {
+    <small [id]="controlId + '-description'">{{ description }}</small>
+  }
+</label>

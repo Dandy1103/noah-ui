@@ -16,6 +16,30 @@ noah-table {
   font-size: 14px;
 }
 
+.noah-table[data-noah-table-variant='key-value'] {
+  border-color: var(--color-border, #e2e8f0);
+  background: var(--color-surface-raised, #fff);
+}
+
+.noah-table[data-noah-table-variant='key-value'] th,
+.noah-table[data-noah-table-variant='key-value'] td {
+  padding: var(--spacing-sm, 12px) var(--spacing-md, 16px);
+  border: 1px solid var(--color-border, #e2e8f0);
+  background: var(--color-surface-raised, #fff);
+}
+
+.noah-table[data-noah-table-variant='key-value'] th {
+  width: 7.5em;
+  color: var(--color-text-secondary, #64748b);
+  font-weight: var(--font-weight-semibold, 600);
+  white-space: nowrap;
+  background: var(--color-surface-raised, #fff);
+}
+
+.noah-table[data-noah-table-variant='key-value'] tbody tr:last-child :is(th, td) {
+  border-bottom: 1px solid var(--color-border, #e2e8f0);
+}
+
 .noah-table th,
 .noah-table td {
   padding: 12px;

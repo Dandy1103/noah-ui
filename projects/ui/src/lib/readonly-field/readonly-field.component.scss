@@ -1,0 +1,41 @@
+:host {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+}
+
+:host(.u-col-span-2),
+:host(.u-col-span-3),
+:host(.u-col-span-7) {
+  width: 100%;
+}
+
+.noah-readonly-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs, 8px);
+  min-width: 0;
+  color: var(--color-text-secondary, #64748b);
+  font-size: var(--font-size-sm, 14px);
+  font-weight: var(--font-weight-semibold, 600);
+  line-height: 1.35;
+}
+
+.noah-readonly-field__value {
+  height: 40px;
+  overflow: hidden;
+  color: var(--color-text-primary, #0f172a);
+  font-size: var(--font-size-sm, 14px);
+  font-weight: 400;
+  line-height: 40px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.noah-readonly-field__value--brand {
+  color: var(--color-primary, #285fb8);
+}
+
+.noah-readonly-field__value--secondary {
+  color: var(--color-text-secondary, #64748b);
+}

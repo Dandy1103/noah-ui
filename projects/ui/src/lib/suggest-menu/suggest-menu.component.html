@@ -1,0 +1,137 @@
+<div
+  class="noah-suggest-menu"
+  [attr.data-variant]="variant"
+  [attr.data-icon]="icon"
+  [attr.data-icon-only]="iconOnly ? '' : null"
+  [attr.data-multiple]="multiple ? '' : null"
+  [attr.data-person]="isPersonLayout ? '' : null">
+  <button
+    #trigger
+    type="button"
+    class="noah-suggest-menu__trigger"
+    [disabled]="disabled"
+    [attr.aria-expanded]="open()"
+    [attr.aria-label]="currentLabel"
+    [attr.aria-haspopup]="'listbox'"
+    (click)="toggle()">
+    @if (iconOnly) {
+      <svg class="noah-suggest-menu__icon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z" />
+        <circle cx="7" cy="7" r="1.2" />
+      </svg>
+    } @else if (isPersonLayout) {
+      @if (selectedValues.length) {
+        <span class="noah-suggest-menu__people">
+          @for (selected of selectedValues; track selected) {
+            <span class="noah-suggest-menu__person">
+              <span class="noah-suggest-menu__avatar" aria-hidden="true">{{ initialFor(labelFor(selected)) }}</span>
+              <span class="noah-suggest-menu__person-name">{{ labelFor(selected) }}</span>
+            </span>
+          }
+        </span>
+      } @else {
+        <span class="noah-suggest-menu__label noah-suggest-menu__label--placeholder">{{ placeholder }}</span>
+      }
+      <svg class="noah-suggest-menu__trailing" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+        <path d="M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z" />
+      </svg>
+    } @else {
+      @if (icon === 'person') {
+        <svg class="noah-suggest-menu__icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+          <path d="M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z" />
+        </svg>
+      } @else if (icon === 'tag') {
+        <svg class="noah-suggest-menu__icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z" />
+          <circle cx="7" cy="7" r="1.2" />
+        </svg>
+      }
+      @if (showInlineValues) {
+        <span class="noah-suggest-menu__values">
+          @for (selected of values; track selected) {
+            <span class="noah-suggest-menu__value">{{ labelFor(selected) }}</span>
+          }
+        </span>
+      } @else {
+        <span class="noah-suggest-menu__label">{{ currentLabel }}</span>
+      }
+      @if (variant !== 'inline') {
+        <svg viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M4 6l4 4 4-4" />
+        </svg>
+      }
+    }
+  </button>
+</div>
+
+<div
+  #panel
+  class="noah-suggest-menu__panel"
+  [class.noah-suggest-menu__panel--person]="isPersonLayout"
+  role="listbox"
+  [attr.aria-multiselectable]="multiple ? 'true' : null"
+  [class.noah-suggest-menu__panel--open]="open()"
+  [attr.aria-hidden]="open() ? null : 'true'"
+  [style.top]="panelTop"
+  [style.left]="panelLeft"
+  [style.minWidth]="panelMinWidth"
+  [style.maxHeight]="panelMaxHeight">
+  @if (searchable) {
+    <label class="noah-suggest-menu__search">
+      <span class="noah-suggest-menu__sr">搜尋</span>
+      <input
+        type="search"
+        [value]="query()"
+        [placeholder]="searchInputPlaceholder"
+        (input)="updateQuery($event)"
+        (keydown.enter)="submitSearch()" />
+    </label>
+  }
+
+  <ul class="noah-suggest-menu__list">
+    @for (option of filteredOptions(); track option.value) {
+      <li>
+        <button
+          type="button"
+          class="noah-suggest-menu__option"
+          role="option"
+          [attr.aria-selected]="isSelected(option.value)"
+          (click)="choose(option.value)">
+          @if (multiple && !isPersonLayout) {
+            <span class="noah-suggest-menu__check" [attr.data-checked]="isSelected(option.value) ? '' : null" aria-hidden="true"></span>
+          }
+          @if (isPersonLayout) {
+            <span class="noah-suggest-menu__avatar" aria-hidden="true">{{ initialFor(option.label) }}</span>
+            <span class="noah-suggest-menu__option-copy">
+              <span class="noah-suggest-menu__option-label">{{ option.label }}</span>
+              @if (option.description) {
+                <span class="noah-suggest-menu__option-desc">{{ option.description }}</span>
+              }
+            </span>
+            @if (multiple && isSelected(option.value)) {
+              <span class="noah-suggest-menu__selected-mark" aria-hidden="true">✓</span>
+            }
+          } @else {
+            <span>{{ option.label }}</span>
+          }
+        </button>
+      </li>
+    } @empty {
+      @if (!canCreate()) {
+        <li class="noah-suggest-menu__empty">沒有符合的選項</li>
+      }
+    }
+    @if (canCreate()) {
+      <li>
+        <button
+          type="button"
+          class="noah-suggest-menu__option noah-suggest-menu__option--create"
+          (click)="createFromQuery()">
+          {{ createLabel }}「{{ query().trim() }}」
+        </button>
+      </li>
+    }
+  </ul>
+</div>

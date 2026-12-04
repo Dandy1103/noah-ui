@@ -1,4 +1,17 @@
-import { booleanAttribute, Component, ElementRef, HostListener, Input, OnDestroy, forwardRef, inject } from '@angular/core';
+import {
+  AfterViewInit,
+  booleanAttribute,
+  Component,
+  ElementRef,
+  EventEmitter,
+  HostListener,
+  Input,
+  OnDestroy,
+  Output,
+  ViewChild,
+  forwardRef,
+  inject,
+} from '@angular/core';
 import type { ControlValueAccessor } from '@angular/forms';
 import { NG_VALUE_ACCESSOR } from '@angular/forms';
 import { NoahMenuStateService } from '../menu/menu-state.service';
@@ -23,13 +36,24 @@ let nextId = 0;
     multi: true,
   }],
 })
-export class NoahDatePickerComponent implements ControlValueAccessor, OnDestroy {
+export class NoahDatePickerComponent implements AfterViewInit, ControlValueAccessor, OnDestroy {
   private readonly host = inject(ElementRef<HTMLElement>);
   private readonly menuState = inject(NoahMenuStateService);
 
   @Input() label = '';
   @Input() hint = '';
+  @Input() variant: 'control' | 'inline' = 'control';
+  @Input() emptyLabel = '未設定';
   @Input({ transform: booleanAttribute }) required = false;
+  @Input()
+  set value(next: string) {
+    this.writeValue(next ?? '');
+  }
+  @Output() readonly valueChange = new EventEmitter<string>();
+
+  @ViewChild('trigger') private triggerRef?: ElementRef<HTMLElement>;
+  @ViewChild('panel') private panelRef?: ElementRef<HTMLElement>;
+
   readonly labelId = `noah-date-picker-label-${nextId++}`;
   readonly controlId = `noah-date-picker-${nextId}`;
   readonly weekdays = ['日', '一', '二', '三', '四', '五', '六'];
@@ -38,12 +62,15 @@ export class NoahDatePickerComponent implements ControlValueAccessor, OnDestroy 
     { length: new Date().getFullYear() + 21 - 1900 },
     (_, index) => new Date().getFullYear() + 20 - index,
   );
-  value = '';
+  selectedValue = '';
   draft = '';
   isOpen = false;
   isDisabled = false;
   panelMode: 'days' | 'months' | 'years' = 'days';
   view = new Date();
+  panelTop = '0px';
+  panelLeft = '0px';
+  private panelAttached = false;
 
   private onChange: (value: string) => void = () => undefined;
   private onTouched: () => void = () => undefined;
@@ -68,6 +95,13 @@ export class NoahDatePickerComponent implements ControlValueAccessor, OnDestroy 
     return `${this.yearPageStart + 1}–${this.yearPageStart + 10}年`;
   }
 
+  get inlineLabel(): string {
+    if (!this.selectedValue) return this.emptyLabel;
+    const [year, month, day] = this.selectedValue.split('-');
+    if (!year || !month || !day) return this.emptyLabel;
+    return `${year} / ${month} / ${day}`;
+  }
+
   get days(): CalendarDay[] {
     const year = this.view.getFullYear();
     const month = this.view.getMonth();
@@ -86,14 +120,18 @@ export class NoahDatePickerComponent implements ControlValueAccessor, OnDestroy 
     });
   }
 
+  ngAfterViewInit(): void {
+    this.attachPanelToBody();
+  }
+
   writeValue(value: string | null): void {
-    this.value = value ?? '';
-    this.draft = this.formatDisplay(this.value);
-    const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(this.value);
+    this.selectedValue = value ?? '';
+    this.draft = this.formatDisplay(this.selectedValue);
+    const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(this.selectedValue);
     if (!match) return;
     const [, year, month, day] = match;
     const parsed = new Date(Number(year), Number(month) - 1, Number(day));
-    if (this.toIso(parsed) === this.value) this.view = new Date(parsed.getFullYear(), parsed.getMonth(), 1);
+    if (this.toIso(parsed) === this.selectedValue) this.view = new Date(parsed.getFullYear(), parsed.getMonth(), 1);
   }
 
   registerOnChange(onChange: (value: string) => void): void {
@@ -128,7 +166,7 @@ export class NoahDatePickerComponent implements ControlValueAccessor, OnDestroy 
     }
     const parsed = this.parseDate(typed);
     if (!parsed) {
-      this.draft = this.formatDisplay(this.value);
+      this.draft = this.formatDisplay(this.selectedValue);
       return;
     }
     this.applyValue(parsed);
@@ -139,11 +177,25 @@ export class NoahDatePickerComponent implements ControlValueAccessor, OnDestroy 
     this.menuState.open(this, () => this.closeMenu());
     this.isOpen = true;
     this.panelMode = 'days';
+    this.attachPanelToBody();
+    queueMicrotask(() => this.positionPanel());
     document.addEventListener('pointerdown', this.onOutsidePointer, true);
+    document.addEventListener('scroll', this.onViewportChange, true);
+  }
+
+  togglePanel(event?: Event): void {
+    event?.preventDefault();
+    event?.stopPropagation();
+    if (this.isOpen) {
+      this.closeMenu();
+      return;
+    }
+    this.openPanel();
   }
 
   ngOnDestroy(): void {
     this.closeMenu();
+    this.detachPanelFromBody();
   }
 
   showMonthPicker(event: MouseEvent): void {
@@ -186,19 +238,10 @@ export class NoahDatePickerComponent implements ControlValueAccessor, OnDestroy 
     this.closeMenu();
   }
 
-  private readonly onOutsidePointer = (event: PointerEvent): void => {
+  @HostListener('window:resize')
+  repositionOpenMenu(): void {
     if (!this.isOpen) return;
-    const target = event.target;
-    if (target instanceof Node && this.host.nativeElement.contains(target)) return;
-    this.closeMenu();
-  };
-
-  private closeMenu(): void {
-    if (!this.isOpen) return;
-    this.isOpen = false;
-    this.panelMode = 'days';
-    document.removeEventListener('pointerdown', this.onOutsidePointer, true);
-    this.menuState.close(this);
+    this.positionPanel();
   }
 
   @HostListener('document:keydown.escape')
@@ -207,14 +250,70 @@ export class NoahDatePickerComponent implements ControlValueAccessor, OnDestroy 
     this.closeMenu();
   }
 
+  private readonly onOutsidePointer = (event: PointerEvent): void => {
+    if (!this.isOpen) return;
+    const target = event.target;
+    if (!(target instanceof Node)) return;
+    if (this.host.nativeElement.contains(target)) return;
+    if (this.panelRef?.nativeElement.contains(target)) return;
+    this.closeMenu();
+  };
+
+  private readonly onViewportChange = (): void => {
+    if (!this.isOpen) return;
+    this.positionPanel();
+  };
+
+  private closeMenu(): void {
+    if (!this.isOpen) return;
+    this.isOpen = false;
+    this.panelMode = 'days';
+    document.removeEventListener('pointerdown', this.onOutsidePointer, true);
+    document.removeEventListener('scroll', this.onViewportChange, true);
+    this.menuState.close(this);
+    const trigger = this.triggerRef?.nativeElement;
+    if (trigger instanceof HTMLElement) trigger.blur();
+  }
+
+  private attachPanelToBody(): void {
+    const panel = this.panelRef?.nativeElement;
+    if (!panel || this.panelAttached) return;
+    document.body.appendChild(panel);
+    this.panelAttached = true;
+  }
+
+  private detachPanelFromBody(): void {
+    const panel = this.panelRef?.nativeElement;
+    if (!panel || !this.panelAttached) return;
+    panel.remove();
+    this.panelAttached = false;
+  }
+
+  private positionPanel(): void {
+    const trigger = this.triggerRef?.nativeElement ?? this.host.nativeElement.querySelector('.noah-date-picker__value, .noah-date-picker__inline');
+    const panel = this.panelRef?.nativeElement;
+    if (!(trigger instanceof HTMLElement) || !panel) return;
+    const rect = trigger.getBoundingClientRect();
+    const width = Math.max(rect.width, 280);
+    const estimated = 320;
+    const spaceBelow = window.innerHeight - rect.bottom;
+    const openUp = spaceBelow < estimated && rect.top > spaceBelow;
+    panel.style.width = `${width}px`;
+    this.panelLeft = `${Math.min(rect.left, window.innerWidth - width - 8)}px`;
+    this.panelTop = openUp
+      ? `${Math.max(8, rect.top - estimated)}px`
+      : `${rect.bottom + 4}px`;
+  }
+
   private applyValue(iso: string): void {
-    this.value = iso;
+    this.selectedValue = iso;
     this.draft = this.formatDisplay(iso);
     if (iso) {
       const [year, month] = iso.split('-').map(Number);
       this.view = new Date(year, month - 1, 1);
     }
     this.onChange(iso);
+    this.valueChange.emit(iso);
   }
 
   private formatDisplay(iso: string): string {

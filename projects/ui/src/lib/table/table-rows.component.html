@@ -1,0 +1,28 @@
+<tbody>
+  @for (row of items; track row.key) {
+    <tr [class]="row.className">
+      @for (cell of row.cells; track $index) {
+        <td
+          [class]="cell.className"
+          [class.noah-table-cell-wrap]="cell.wrap"
+          [class.u-text-warning]="cell.warning"
+          [class.u-font-semibold]="cell.warning"
+          [attr.title]="cell.title || null">
+          @if (cell.route) {
+            <a class="noah-text-link" [routerLink]="cell.route">{{ cell.text }}</a>
+          } @else if (cell.stamp) {
+            <time class="u-text-secondary" [attr.datetime]="cell.stamp">{{ cell.text }}</time>
+          } @else {
+            {{ cell.text }}
+          }
+        </td>
+      }
+    </tr>
+  } @empty {
+    @if (emptyText) {
+      <tr>
+        <td [attr.colspan]="colspan" class="u-text-secondary">{{ emptyText }}</td>
+      </tr>
+    }
+  }
+</tbody>

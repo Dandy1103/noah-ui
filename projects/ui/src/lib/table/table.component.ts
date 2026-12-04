@@ -1,5 +1,16 @@
 import { booleanAttribute, Component, EventEmitter, Input, numberAttribute, Output, ViewEncapsulation } from '@angular/core';
 import { NoahPagerComponent } from '../pager/pager.component';
+import type { NoahTableDensity, NoahTableVariant } from './table.types';
+
+export type {
+  NoahTableCell,
+  NoahTableDensity,
+  NoahTableField,
+  NoahTableFieldRow,
+  NoahTableHeader,
+  NoahTableRow,
+  NoahTableVariant,
+} from './table.types';
 
 @Component({
   selector: 'noah-table',
@@ -11,8 +22,10 @@ import { NoahPagerComponent } from '../pager/pager.component';
   styleUrl: './table.component.scss',
 })
 export class NoahTableComponent {
-  @Input() variant: 'default' | 'list' = 'default';
-  @Input() density: 'compact' | 'comfortable' | null = null;
+  @Input() variant: NoahTableVariant = 'default';
+  @Input() density: NoahTableDensity | null = null;
+  @Input() ariaLabel = '';
+  @Input() ariaLabelledby = '';
   @Input({ transform: numberAttribute }) rowsPerPage: number | null = null;
   @Input({ transform: booleanAttribute }) pager = false;
   @Input() page = 1;

@@ -1,0 +1,13 @@
+:host {
+  display: inline-flex;
+}
+
+.noah-chip {
+  display: inline-flex;
+  margin: 2px 6px 2px 0;
+  padding: 4px 9px;
+  border-radius: var(--radius-full, 999px);
+  background: var(--color-surface-selected, #edf2f8);
+  color: var(--color-text-primary, #0f172a);
+  font-size: var(--font-size-sm, 14px);
+}

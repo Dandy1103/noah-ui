@@ -1,14 +1,49 @@
 .u-text-brand { color: var(--color-primary); }
 .u-text-on-brand { color: var(--color-white); }
+.u-text-primary { color: var(--color-text-primary); }
 .u-text-secondary { color: var(--color-text-secondary); }
 .u-text-muted { color: var(--color-text-muted); }
 .u-text-danger { color: var(--color-danger); }
 .u-text-white { color: var(--color-white); }
+.u-hover-text-brand:hover { color: var(--color-primary); }
+.u-hover-text-info:hover { color: var(--color-info); }
+.u-hover-text-success:hover { color: var(--color-success-strong); }
+.u-hover-text-warning:hover { color: var(--color-warning-strong); }
+.u-hover-text-danger:hover { color: var(--color-danger); }
+.u-hover-text-secondary:hover { color: var(--color-text-secondary); }
+.u-hover-bg-hover:hover { background-color: var(--color-surface-hover); }
 
 
 .u-bg-brand { background-color: var(--color-primary); }
+.u-bg-brand-soft { background-color: color-mix(in srgb, var(--color-primary) 10%, white); }
+.u-bg-brand-faint { background-color: color-mix(in srgb, var(--color-primary) 5%, white); }
 .u-bg-surface { background-color: var(--color-surface); }
+.u-bg-subtle { background-color: var(--color-surface-subtle); }
+.u-bg-raised { background-color: var(--color-surface-raised); }
+.u-bg-white { background-color: var(--color-white); }
+.u-bg-muted { background-color: var(--color-surface-muted); }
+.u-bg-muted-faint { background-color: color-mix(in srgb, var(--color-border-strong) 8%, white); }
+.u-bg-hover { background-color: var(--color-surface-hover); }
 .u-bg-selected { background-color: var(--color-surface-selected); }
-
+.u-bg-info { background-color: var(--color-info); }
+.u-bg-info-soft { background-color: var(--color-info-soft); }
+.u-bg-info-faint { background-color: color-mix(in srgb, var(--color-info) 5%, white); }
+.u-bg-success { background-color: var(--color-success); }
+.u-bg-success-soft { background-color: var(--color-success-soft); }
+.u-bg-success-faint { background-color: color-mix(in srgb, var(--color-success) 5%, white); }
+.u-bg-warning { background-color: var(--color-warning); }
+.u-bg-warning-soft { background-color: var(--color-warning-soft); }
+.u-bg-warning-faint { background-color: color-mix(in srgb, var(--color-warning) 5%, white); }
+.u-bg-danger { background-color: var(--color-danger); }
 .u-bg-danger-soft { background-color: var(--color-danger-soft); }
+.u-bg-danger-faint { background-color: color-mix(in srgb, var(--color-danger) 5%, white); }
+.u-text-info { color: var(--color-info); }
+.u-text-success { color: var(--color-success-strong); }
 .u-text-warning { color: var(--color-warning-strong); }
+.u-border-brand { border-color: var(--color-primary); }
+.u-border-info { border-color: var(--color-info); }
+.u-border-success { border-color: var(--color-success); }
+.u-border-warning { border-color: var(--color-warning); }
+.u-border-danger { border-color: var(--color-danger); }
+.u-border-strong { border-color: var(--color-border-strong); }
+.u-shadow-sm { box-shadow: var(--shadow-sm); }

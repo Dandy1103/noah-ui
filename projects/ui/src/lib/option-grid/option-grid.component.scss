@@ -1,0 +1,19 @@
+:host {
+  display: block;
+  min-height: 0;
+}
+
+.noah-option-grid {
+  display: grid;
+  flex: 1 1 auto;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  align-content: start;
+  gap: var(--spacing-xs, 8px);
+  min-height: 0;
+  margin: var(--spacing-sm, 12px) var(--spacing-md, 16px) var(--spacing-md, 16px);
+  padding: var(--spacing-sm, 12px);
+  overflow: auto;
+  border: 1px solid var(--color-border, #e2e8f0);
+  border-radius: var(--radius-md, 8px);
+  background: var(--color-surface-raised, #fff);
+}
