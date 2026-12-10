@@ -31,6 +31,16 @@
   cursor: pointer;
 }
 
+.noah-pager__ellipsis {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  height: 32px;
+  color: var(--color-text-secondary, #64748b);
+  user-select: none;
+}
+
 .noah-pager button.is-current {
   background: var(--color-primary, #285fb8);
   color: var(--color-surface-raised, #fff);
