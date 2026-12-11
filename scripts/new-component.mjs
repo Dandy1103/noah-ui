@@ -44,7 +44,7 @@ if (!publicApi.includes(exportLine.trim())) {
   writeFileSync(publicApiPath, publicApi.endsWith('\n') ? publicApi + exportLine : `${publicApi}\n${exportLine}`);
 }
 
-writeFileSync(resolve(folder, `${name}.stories.ts`), `import type { Meta, StoryObj } from '@storybook/angular';
+writeFileSync(resolve(folder, `${name}.stories.ts`), `import type { Meta, StoryObj } from '@storybook/angular-vite';
 import { ${componentClass} } from './${name}.component';
 
 const meta: Meta<${componentClass}> = {
