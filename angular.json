@@ -42,17 +42,10 @@
           }
         },
         "storybook": {
-          "builder": "@storybook/angular:start-storybook",
+          "builder": "@storybook/angular-vite:start-storybook",
           "options": {
             "configDir": "projects/ui/.storybook",
             "browserTarget": "ui:build",
-            "compodoc": true,
-            "compodocArgs": [
-              "-e",
-              "json",
-              "-d",
-              "projects/ui"
-            ],
             "styles": [
               "projects/ui/styles/reset.scss",
               "projects/ui/styles/utilities.scss",
@@ -70,17 +63,10 @@
           }
         },
         "build-storybook": {
-          "builder": "@storybook/angular:build-storybook",
+          "builder": "@storybook/angular-vite:build-storybook",
           "options": {
             "configDir": "projects/ui/.storybook",
             "browserTarget": "ui:build",
-            "compodoc": true,
-            "compodocArgs": [
-              "-e",
-              "json",
-              "-d",
-              "projects/ui"
-            ],
             "styles": [
               "projects/ui/styles/reset.scss",
               "projects/ui/styles/utilities.scss",

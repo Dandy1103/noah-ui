@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/angular';
+import type { Meta, StoryObj } from '@storybook/angular-vite';
 import { NoahLoadingMaskComponent } from './loading-mask.component';
 
 const meta: Meta<NoahLoadingMaskComponent> = {

@@ -1,5 +1,5 @@
 import { Component, Input } from '@angular/core';
-import type { Meta, StoryObj } from '@storybook/angular';
+import type { Meta, StoryObj } from '@storybook/angular-vite';
 import { NoahSelectComponent } from './select.component';
 
 @Component({

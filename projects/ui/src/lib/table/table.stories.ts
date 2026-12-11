@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import type { Meta, StoryObj } from '@storybook/angular';
+import type { Meta, StoryObj } from '@storybook/angular-vite';
 import { NoahTableComponent } from './table.component';
 import { NoahTableHeaderComponent } from './table-header.component';
 import { NoahTableRowsComponent } from './table-rows.component';

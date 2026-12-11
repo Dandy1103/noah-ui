@@ -1,5 +1,5 @@
 import { Component, Input } from '@angular/core';
-import type { Meta, StoryObj } from '@storybook/angular';
+import type { Meta, StoryObj } from '@storybook/angular-vite';
 import { NoahButtonComponent } from '../button/button.component';
 import { NoahCheckboxComponent } from '../checkbox/checkbox.component';
 import { NoahDialogComponent } from './dialog.component';

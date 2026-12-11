@@ -1,4 +1,4 @@
-import type { StorybookConfig } from '@storybook/angular';
+import type { StorybookConfig } from '@storybook/angular-vite';
 
 const config: StorybookConfig = {
   "stories": [
@@ -6,11 +6,11 @@ const config: StorybookConfig = {
     "../src/**/*.stories.@(js|jsx|mjs|ts|tsx)"
   ],
   "addons": [
-    "@storybook/addon-essentials",
-    "@storybook/addon-interactions"
+    "@storybook/addon-docs",
+    "@storybook/addon-onboarding"
   ],
   "framework": {
-    "name": "@storybook/angular",
+    "name": "@storybook/angular-vite",
     "options": {}
   }
 };
