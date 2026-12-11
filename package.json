@@ -30,6 +30,7 @@
     "@angular/cli": "^22.3.1",
     "@angular/compiler-cli": "^22.3.3",
     "@compodoc/compodoc": "^2.0.0",
+    "@eslint/js": "^9.39.5",
     "@file-viewer/core": "3.3.7",
     "@file-viewer/doc": "3.3.7",
     "@file-viewer/ppt": "1.0.2",
@@ -44,6 +45,9 @@
     "@storybook/blocks": "^8.6.14",
     "@storybook/test": "^8.6.14",
     "@types/jasmine": "~5.1.0",
+    "angular-eslint": "^22.8.0",
+    "eslint": "^9.39.5",
+    "globals": "^16.5.0",
     "jasmine-core": "~5.1.0",
     "karma": "~6.4.0",
     "karma-chrome-launcher": "~3.2.0",
@@ -54,6 +58,7 @@
     "ng-packagr": "^22.3.0",
     "pdfjs-dist": "5.6.205",
     "storybook": "^8.6.14",
-    "typescript": "^6.0.3"
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.75.0"
   }
 }
